@@ -1,869 +1,1671 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Deceit 1 Cosmetics</title>
-    <style>
-        /* === CSS === */
-        /* Police Open Sans */
-        @import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&display=swap');
-
-        body {
-            font-family: 'Open Sans', sans-serif;
-            margin: 0;
-            background-color: #121212;
-            color: #f0f0f0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            min-height: 100vh;
-            overflow-x: hidden;
-            background-image: url('bg.jpeg');
-            background-size: auto;
-            background-position: center;
-            position: relative;
-            margin-top: 30px;
-        }
-
-        body::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            right: 0;
-            bottom: 0;
-            left: 0;
-            background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAWElEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=');
-            opacity: 0.5;
-            z-index: -1;
-            pointer-events: none;
-            animation: subtleParticles 20s linear infinite;
-            background-repeat: repeat;
-            background-size: 10px 10px;
-        }
-
-        @keyframes subtleParticles {
-            0% { background-position: 0% 0%; }
-            100% { background-position: 100% 100%; }
-        }
-
-        header {
-            background-image: url('https://clan.fastly.steamstatic.com/images/26303899/91ca6440f6094005516c5bb79bb706195e1f8dcf.png');
-            background-size: cover;
-            background-position: center;
-            height: 180px;
-            width: 95%;
-            max-width: 1200px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin-bottom: 30px;
-            border-radius: 15px;
-            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.6);
-            overflow: hidden;
-            position: relative;
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-        }
-
-        header::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            right: 0;
-            bottom: 0;
-            left: 0;
-            z-index: 1;
-            border-radius: 15px;
-        }
-
-        h1 {
-            color: #f0f0f0;
-            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.9);
-            font-size: 3em;
-            margin: 0;
-            z-index: 2;
-            animation: pulseTitle 5s ease-in-out infinite alternate;
-            margin-bottom: 10px;
-        }
-
-        #header-subtitle {
-            color: #ddd;
-            font-size: 0.9em;
-            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
-            margin-top: 0;
-            margin-bottom: 15px;
-        }
-
-        @keyframes pulseTitle {
-            0% { transform: scale(1); }
-            100% { transform: scale(1.05); }
-        }
-
-        /* Style pour le conteneur de la barre de recherche (glassmorphism) */
-        #search-bar-container {
-            display: flex;
-            justify-content: center;
-            margin-bottom: 15px;
-            width: 90%;
-            max-width: 900px;
-            position: relative;
-            z-index: 100;
-            padding: 20px; /* Ajout de padding pour l'effet glassmorphism */
-            background: rgba(255, 255, 255, 0.08); /* Background semi-transparent blanc */
-            border-radius: 15px; /* Bords arrondis */
-            box-shadow: inset 0 2px 5px rgba(0,0,0,0.3), 0 8px 15px rgba(0, 0, 0, 0.6); /* Ombres pour la profondeur */
-            backdrop-filter: blur(15px); /* Effet de flou glassmorphism */
-            border: 1px solid rgba(255, 255, 255, 0.15); /* Bordure fine blanche */
-        }
-
-        input[type="text"] {
-            padding: 12px 15px;
-            background-color: rgba(255, 255, 255, 0.05);
-            color: #f0f0f0;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 10px;
-            flex: 1;
-            min-width: 0;
-            transition: border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
-            box-shadow: inset 0 1px 3px rgba(0,0,0,0.2);
-            margin-bottom: 0;
-            background: transparent; /* Fond transparent pour input dans glassmorphism */
-            border: none; /* Supprime la bordure de l'input, géré par le container */
-            box-shadow: none; /* Supprime l'ombre de l'input, géré par le container */
-            backdrop-filter: blur(5px); /* Léger blur pour l'input */
-        }
-
-        input[type="text"]:focus {
-            border-color: rgba(255, 255, 255, 0.7);
-            outline: none;
-            background-color: rgba(255, 255, 255, 0.15);
-            box-shadow: inset 0 2px 5px rgba(0,0,0,0.3), 0 4px 8px rgba(0, 0, 0, 0.4);
-            background: rgba(255, 255, 255, 0.08); /* Background semi-transparent focus */
-            border: 1px solid rgba(255, 255, 255, 0.2); /* Bordure focus */
-            backdrop-filter: blur(10px); /* Blur un peu plus fort au focus */
-        }
-
-
-        #search-container {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            margin-bottom: 30px;
-            width: 90%;
-            max-width: 900px;
-            padding: 20px;
-            background: rgba(255, 255, 255, 0.08);
-            border-radius: 15px;
-            box-shadow: inset 0 2px 5px rgba(0,0,0,0.3), 0 8px 15px rgba(0, 0, 0, 0.6);
-            backdrop-filter: blur(15px);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            flex-direction: column;
-            position: relative;
-        }
-
-        #search-container > div {
-            display: flex;
-            gap: 15px;
-            width: 100%;
-            justify-content: space-around;
-            margin-top: 10px;
-        }
-
-        select, #reset-filters-button {
-            padding: 12px 15px;
-            background-color: rgba(255, 255, 255, 0.05);
-            color: #f0f0f0;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 10px;
-            flex: 1;
-            min-width: 0;
-            transition: border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
-            box-shadow: inset 0 1px 3px rgba(0,0,0,0.2);
-             margin-bottom: 10px;
-        }
-
-        select:focus, #reset-filters-button:focus {
-            border-color: rgba(255, 255, 255, 0.7);
-            outline: none;
-            background-color: rgba(255, 255, 255, 0.15);
-            box-shadow: inset 0 2px 5px rgba(0,0,0,0.3), 0 4px 8px rgba(0, 0, 0, 0.4);
-        }
-
-        select {
-            flex: 1;
-            width: auto;
-            padding: 12px 15px;
-            margin-right: 0;
-            min-width: 150px;
-        }
-
-
-        #cosmetics-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 25px;
-            width: 95%;
-            max-width: 1200px;
-            justify-content: center;
-            padding: 30px;
-            background: rgba(255, 255, 255, 0.08);
-            border-radius: 15px;
-            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.6);
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            margin-bottom: 30px;
-        }
-
-        .cosmetic-item {
-            background-color: rgba(0, 0, 0, 0.2);
-            border-radius: 15px;
-            padding: 20px;
-            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.7);
-            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out, background-color 0.3s ease, border-color 0.3s ease; /* Transition améliorée */
-            display: flex;
-            flex-direction: column;
-            text-align: left;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            position: relative;
-            overflow: hidden;
-        }
-
-        /* NOUVEAU STYLE DE HOVER */
-        .cosmetic-item:hover {
-            transform: scale(1.05); /* Léger zoom */
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.8); /* Ombre plus prononcée */
-            background-color: rgba(0, 0, 0, 0.35); /* Fond légèrement plus clair */
-            border-color: rgba(255, 255, 255, 0.3); /* Bordure plus claire */
-        }
-
-
-        .cosmetic-name {
-            font-size: 1.4em;
-            margin-bottom: 10px;
-            color: #eee;
-            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
-            padding-bottom: 5px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .cosmetic-details {
-            font-size: 1em;
-            color: #ddd;
-            line-height: 1.6;
-            padding-top: 10px;
-            margin-bottom: 15px;
-        }
-
-        .rarity-dot {
-            display: inline-block;
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            margin-right: 5px;
-            vertical-align: middle;
-        }
-
-        .rarity-legendary { background-color: #ffc107; }
-        .rarity-rare { background-color: #9c27b0; }
-        .rarity-uncommon { background-color: #2196f3; }
-        .rarity-common { background-color: #eee; }
-
-        .vault-status {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .vault-true {
-            color: #ffb74d;
-            font-weight: bold;
-            text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.5);
-        }
-
-        .vault-false {
-            color: #aed581;
-            font-weight: bold;
-            text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.5);
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .cosmetic-item {
-            animation: fadeIn 0.7s ease-out forwards;
-            opacity: 0;
-        }
-
-        footer {
-            width: 95%;
-            max-width: 1200px;
-            padding: 20px;
-            text-align: center; /* S'assure que le texte est centré */
-            color: #aaa;
-            font-size: 0.9em;
-            margin-top: 30px;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            display: flex;
-            justify-content: center; /* Centre horizontalement le contenu flex */
-            align-items: flex-start;
-            flex-direction: column;
-             background: rgba(255, 255, 255, 0.08);
-            border-radius: 15px;
-            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.6);
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            margin-top: 40px;
-            margin-bottom: 60px; /* MARGE AJOUTÉE APRÈS LE FOOTER */
-        }
-
-        .creator-info {
-            display: flex;
-            align-items: center;
-            margin-bottom: 10px;
-            justify-content: center; /* Centre horizontalement le contenu creator-info */
-        }
-
-        .creator-text {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            text-align: left; /* Réaligne le texte du créateur à gauche */
-        }
-
-        #pagination-container {
-            display: flex;
-            justify-content: center;
-            gap: 10px;
-            margin-top: 20px;
-            margin-bottom: 30px;
-            flex-wrap: wrap;
-        }
-
-        .pagination-button {
-            padding: 8px 12px;
-            font-size: 0.9em;
-            background-color: rgba(255, 255, 255, 0.08);
-            color: #f0f0f0;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: background-color 0.3s ease, color 0.3s ease;
-            margin: 2px;
-            backdrop-filter: blur(10px);
-        }
-
-        .pagination-button:hover, .pagination-button.active {
-            background-color: rgba(255, 255, 255, 0.2);
-            color: #fff;
-            font-weight: bold;
-        }
-
-        .pagination-button:disabled {
-            opacity: 0.5;
-            cursor: default;
-        }
-
-        #results-count {
-            color: #ddd;
-            font-size: 0.95em;
-            margin-bottom: 10px;
-            text-align: center;
-            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
-        }
-
-        #reset-filters-button {
-            padding: 12px 15px;
-            font-size: 0.9em;
-            background-color: rgba(255, 255, 255, 0.08);
-            color: #f0f0f0;
-            border: none;
-            border-radius: 10px;
-            cursor: pointer;
-            transition: background-color 0.3s ease, color 0.3s ease;
-            margin-left: 10px;
-            backdrop-filter: blur(10px);
-            background-color: rgba(220, 53, 69, 0.1);
-            color: #f8d7da;
-            border: 1px solid rgba(220, 53, 69, 0.2);
-        }
-
-        #reset-filters-button:hover {
-            background-color: rgba(220, 53, 69, 0.3);
-        }
-
-        @media (max-width: 768px) {
-            header {
-                height: 150px;
-                border-radius: 10px;
-                margin-bottom: 20px;
-            }
-            header::before {
-                border-radius: 10px;
-            }
-            h1 {
-                font-size: 2.2em;
-                margin-bottom: 8px;
-            }
-            #header-subtitle {
-                font-size: 0.85em;
-                margin-bottom: 12px;
-            }
-            #search-bar-container { /* Container barre de recherche mobile */
-                margin-bottom: 10px; /* Marge réduite sur mobile */
-                padding: 15px; /* Padding réduit sur mobile */
-                border-radius: 10px; /* Bords arrondis mobile */
-            }
-             #search-bar-container,  #search-container { /* Glassmorphism mobile (autocomplétion retirée) */
-                background: rgba(255, 255, 255, 0.08);
-                backdrop-filter: blur(10px);
-                border-radius: 10px;
-                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
-                border: 1px solid rgba(255, 255, 255, 0.15);
-            }
-
-            input[type="text"] {
-                border-radius: 8px; /* Input arrondi mobile */
-                padding: 10px; /* Padding input mobile */
-                background: transparent; /* Fond transparent input mobile */
-                border: none; /* Pas de bordure input mobile */
-                box-shadow: none; /* Pas d'ombre input mobile */
-                backdrop-filter: blur(5px); /* Léger blur input mobile */
-            }
-            input[type="text"]:focus {
-                 background: rgba(255, 255, 255, 0.08); /* Fond transparent input mobile focus */
-                border: 1px solid rgba(255, 255, 255, 0.2); /* Bordure input mobile focus */
-                backdrop-filter: blur(8px); /* Blur un peu plus fort au focus mobile */
-            }
-            #search-container {
-                flex-direction: column;
-                align-items: center;
-                gap: 10px;
-                margin-bottom: 20px;
-                padding: 15px;
-            }
-            #search-container > div {
-                flex-direction: column;
-                align-items: stretch;
-                gap: 10px;
-                margin-top: 10px;
-            }
-            select, input[type="text"], #reset-filters-button {
-                width: 90%;
-                margin-bottom: 0;
-                margin-right: 0;
-                padding: 10px;
-                border-radius: 8px;
-            }
-            #cosmetics-container {
-                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-                gap: 20px;
-                padding: 20px;
-                border-radius: 10px;
-                margin-bottom: 20px;
-            }
-            .cosmetic-item {
-                padding: 20px;
-                border-radius: 10px;
-            }
-            .cosmetic-item:hover {
-                filter: blur(0px);
-            }
-            .cosmetic-name {
-                font-size: 1.3em;
-            }
-            .cosmetic-details {
-                font-size: 1em;
-                line-height: 1.5;
-            }
-            footer {
-                margin-top: 20px;
-                padding: 15px;
-                margin-top: 30px;
-                margin-bottom: 50px; /* MARGE AJOUTÉE APRÈS LE FOOTER MOBILE */
-            }
-            #pagination-container {
-                gap: 5px;
-            }
-            .pagination-button {
-                padding: 6px 10px;
-                font-size: 0.85em;
-            }
-            #reset-filters-button {
-                margin-left: 0;
-                margin-top: 10px;
-                width: 90%;
-            }
-            #results-count {
-                margin-bottom: 8px;
-            }
-        }
-
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://raw.githubusercontent.com; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Deceit 1 · Cosmétiques</title>
+  <style>:root {
+  color-scheme: dark;
+  --bg: #141412;
+  --panel: #201f1c;
+  --ink: #f3efe2;
+  --quiet: #b7b3a5;
+  --edge: #393834;
+  --frame: #59574e;
+  --signal: #ffb364;
+  --mono: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  font:
+    100%/1.48 system-ui,
+    sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  font-variant-numeric: tabular-nums;
+  accent-color: var(--signal);
+  scrollbar-gutter: stable;
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+h3,
+ul,
+ol,
+dl,
+dd,
+p {
+  margin: 0;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+[hidden] {
+  display: none !important;
+}
+.sr,
+.skip:not(:focus) {
+  position: absolute;
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip:focus {
+  display: block;
+  padding-block: 0.7rem;
+}
+.page {
+  container: page / inline-size;
+  width: min(91%, 74rem);
+  margin: auto;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+  overflow-wrap: anywhere;
+}
+a {
+  color: inherit;
+  text-decoration-color: var(--frame);
+  text-underline-offset: 0.27em;
+}
+a:focus-visible,
+button:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 0.15rem solid var(--signal);
+  outline-offset: 3px;
+  z-index: 1;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+  border-radius: 0.4rem;
+  background: var(--panel);
+  border: 1px solid var(--frame);
+  min-height: max(44px, 2.85rem);
+  min-width: 0;
+  max-width: 100%;
+}
+button,
+select {
+  cursor: pointer;
+  touch-action: manipulation;
+  padding: 0.55rem 1rem;
+}
+button {
+  font-size: 0.925rem;
+  font-weight: 580;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  transition:
+    color 0.12s,
+    background-color 0.12s,
+    border-color 0.12s;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+button:active:not(:disabled) {
+  color: var(--signal);
+}
+button.plain,
+button.star,
+button.identity {
+  background: transparent;
+  border-color: transparent;
+  padding-inline: 0;
+}
+.plain {
+  color: var(--quiet);
+}
+.cap,
+.intro,
+.summary,
+.commands,
+.dialog-head,
+footer,
+footer span,
+#active,
+.tools,
+.field {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 1.25rem;
+}
+.cap {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--frame);
+  font-size: 0.875rem;
+  color: var(--quiet);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--ink);
+  font-size: 0.92rem;
+  font-weight: 790;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+.brand b {
+  display: inline-grid;
+  place-items: center;
+  background: var(--signal);
+  color: var(--bg);
+  aspect-ratio: 1;
+  width: 1.62rem;
+  font: 800 1rem/1 var(--mono);
+  letter-spacing: 0;
+}
+.cap a,
+footer a {
+  display: inline-grid;
+  align-items: center;
+  min-height: 44px;
+}
+.intro {
+  align-items: baseline;
+  padding-block: clamp(2rem, 5vw, 4.65rem) clamp(1.75rem, 3.2vw, 3.25rem);
+  row-gap: 1rem;
+}
+h1 {
+  font-size: clamp(1.875rem, 8.65vw, 5.85rem);
+  font-weight: 530;
+  letter-spacing: -0.052em;
+  line-height: 1.08;
+}
+#coverage,
+.head,
+.id,
+#number,
+#source-name {
+  font-family: var(--mono);
+  font-size: 0.825rem;
+  color: var(--quiet);
+}
+.tools {
+  gap: 0.625rem;
+}
+.tools > button {
+  min-height: max(48px, 3.25rem);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+}
+.tools > button[aria-pressed='true'],
+#filters-toggle[aria-expanded='true'] {
+  border-color: var(--signal);
+  color: var(--signal);
+  background: #2f251c;
+}
+#starred > :first-child {
+  color: var(--signal);
+  font-size: 1.15rem;
+}
+#star-count,
+#facet-count {
+  font: 0.85rem/1.3 var(--mono);
+  color: var(--quiet);
+}
+#facet-count:empty {
+  display: none;
+}
+.chevron {
+  display: block;
+  width: 0.56rem;
+  height: 0.56rem;
+  border: solid currentColor;
+  border-width: 0 0.11rem 0.11rem 0;
+  transform: translateY(-20%) rotate(45deg);
+  margin-left: 0.35rem;
+}
+[aria-expanded='true'] .chevron {
+  transform: translateY(20%) rotate(225deg);
+}
+.field {
+  flex: 1 1 19rem;
+  flex-wrap: nowrap;
+  min-height: max(48px, 3.25rem);
+  gap: 0.65rem;
+  min-width: 0;
+  padding-left: 1rem;
+  background: #24231f;
+  border: 1px solid var(--frame);
+  border-radius: 0.4rem;
+}
+.field:focus-within {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+}
+.field svg {
+  width: 1.25rem;
+  flex: none;
+  color: var(--quiet);
+}
+input[type='search'] {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  flex: 1;
+  outline: none;
+  appearance: none;
+}
+input::-webkit-search-cancel-button {
+  display: none;
+}
+input::placeholder {
+  color: var(--quiet);
+  opacity: 1;
+}
+kbd {
+  flex: none;
+  border-radius: 0.22rem;
+  border: 1px solid var(--frame);
+  padding: 0.15rem 0.5rem;
+  margin-right: 0.8rem;
+  color: var(--quiet);
+  font: 0.86rem var(--mono);
+}
+.erase {
+  font: 1.45rem/1 var(--mono);
+  border: 0;
+  background: transparent;
+  padding: 0;
+  width: max(44px, 3rem);
+}
+#filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: 1rem;
+  padding-top: 1.25rem;
+}
+#filters label {
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  gap: 0.4rem;
+  min-width: 0;
+  font-size: 0.85rem;
+  color: var(--quiet);
+}
+select {
+  font-size: 1rem;
+  text-overflow: ellipsis;
+}
+#filters select {
+  color: var(--ink);
+  width: 100%;
+  padding-inline: 0.5rem;
+}
+#active {
+  justify-content: start;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+}
+.remove {
+  padding-inline: 0.7rem;
+  font-size: 0.9rem;
+  color: var(--signal);
+  background: transparent;
+}
+#results {
+  margin-top: 1.15rem;
+  scroll-margin-top: 0.75rem;
+}
+.summary {
+  padding-block: 0.5rem;
+  border-bottom: 1px solid var(--frame);
+}
+h2 {
+  font-size: 1.15rem;
+  font-weight: 590;
+  letter-spacing: -0.022em;
+}
+#export,
+#number,
+#source-name {
+  color: var(--signal);
+}
+#export span,
+#close span {
+  display: inline-block;
+  margin-left: 0.25rem;
+  font: 1.1rem var(--mono);
+}
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(7.5rem, 15%) minmax(7rem, 19%) minmax(4rem, 10%) max(
+      44px,
+      3rem
+    );
+  gap: 0.8rem;
+  align-items: center;
+  padding-inline: 0.875rem 0.25rem;
+}
+.head {
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  font-size: 0.73rem;
+  padding-block: 1rem;
+}
+ol,
+ul {
+  list-style: none;
+  padding: 0;
+}
+.item {
+  min-height: 4.75rem;
+  border-top: 1px solid var(--edge);
+  transition: background-color 0.12s;
+}
+.item:last-child {
+  border-bottom: 1px solid var(--frame);
+}
+.identity,
+#versions button {
+  display: grid;
+  grid-template-columns: 4.55rem minmax(0, 1fr);
+  gap: 0.65rem;
+  align-items: center;
+  text-align: left;
+}
+.identity {
+  align-self: stretch;
+  padding-block: 0.85rem;
+  border-radius: 0;
+}
+.identity strong {
+  font-size: 1.02rem;
+  font-weight: 590;
+}
+.sub {
+  display: block;
+  color: var(--quiet);
+  font-size: 0.81rem;
+  font-weight: 420;
+  line-height: 1.4;
+}
+.sub:not(:empty) {
+  margin-top: 0.22rem;
+}
+.event,
+.rarity,
+.vault {
+  color: var(--quiet);
+  font-size: 0.875rem;
+}
+.rarity {
+  display: inline-flex;
+  gap: 0.55rem;
+  align-items: center;
+  color: var(--ink);
+}
+.rarity:before {
+  content: '';
+  flex: none;
+  background: var(--tone, #eee);
+  width: 0.58rem;
+  height: 0.58rem;
+  border-radius: 50%;
+}
+.rarity[data-value='Legendary']:before {
+  --tone: #ffc107;
+  border-radius: 0;
+  transform: rotate(45deg);
+}
+.rarity[data-value='Rare']:before {
+  --tone: #c080ed;
+}
+.rarity[data-value='Uncommon']:before {
+  --tone: #62bbfa;
+}
+.star {
+  font-size: 1.4rem;
+  width: 100%;
+  font-weight: 400;
+  color: var(--quiet);
+}
+.star[aria-pressed='true'] {
+  color: var(--signal);
+}
+#include {
+  display: flex;
+  gap: 0.55rem;
+  align-items: center;
+  color: var(--quiet);
+  font-size: 0.875rem;
+  min-height: 44px;
+  cursor: pointer;
+}
+input[type='checkbox'] {
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+}
+#more {
+  margin-top: 0.75rem;
+  width: 100%;
+}
+#empty {
+  padding: clamp(1rem, 5vw, 4rem) 0;
+}
+#empty p {
+  margin: 0.5rem 0 1.2rem;
+  color: var(--quiet);
+}
+#paging {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  justify-content: center;
+}
+#paging:not(:empty) {
+  margin-top: 2rem;
+}
+#paging button {
+  padding: 0.4rem;
+  min-width: max(44px, 2.85rem);
+}
+#paging button[aria-current] {
+  color: var(--bg);
+  background: var(--signal);
+  border-color: var(--signal);
+}
+#paging .gap {
+  text-align: center;
+  min-width: 1.5rem;
+  color: var(--quiet);
+}
+#paging select {
+  width: auto;
+  max-width: min(100%, 13rem);
+  padding-inline: 0.7rem;
+  margin-inline-start: 0.65rem;
+}
+#sources {
+  border-block: 1px solid var(--frame);
+  margin-block: clamp(2.5rem, 8vw, 6rem) 0.5rem;
+  padding: 1.75rem 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 15rem);
+  align-items: start;
+  gap: 1rem 6%;
+}
+#sources p:not(:empty) {
+  margin-top: 0.7rem;
+  max-width: 72ch;
+}
+#sources p:not(#source-name, .warning),
+footer {
+  font-size: 0.9rem;
+  color: var(--quiet);
+}
+#message {
+  grid-column: 1/-1;
+}
+#message:empty {
+  display: none;
+}
+.warning {
+  color: #ffc884;
+  margin-top: 1rem;
+}
+.loaders {
+  display: grid;
+  gap: 0.6rem;
+}
+footer {
+  padding: 0.6rem 0 2rem;
+}
+dialog {
+  width: min(94vw, 35rem);
+  background: var(--panel);
+  color: var(--ink);
+  padding: 0;
+  border: 1px solid var(--frame);
+  border-radius: 0.65rem;
+  max-width: 96vw;
+  max-height: 92vh;
+  max-height: 92dvh;
+  overflow-wrap: anywhere;
+  --pad: clamp(0.85rem, 3vw, 1.65rem);
+}
+dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+dialog::backdrop {
+  background: rgb(6 6 5 / 0.8);
+}
+.dialog-head {
+  padding: 0.4rem var(--pad);
+  border-bottom: 1px solid var(--frame);
+}
+.scroll {
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 1.2rem var(--pad) 1.5rem;
+}
+#name {
+  font-size: clamp(1.7rem, 4vw, 2.4rem);
+  line-height: 1.13;
+  letter-spacing: -0.04em;
+}
+dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem 1rem;
+  margin: 1.5rem 0 0.7rem;
+  font-size: 0.95rem;
+}
+dt,
+.scope {
+  color: var(--quiet);
+}
+dd {
+  font-weight: 560;
+  text-align: right;
+}
+.scope {
+  font-size: 0.87rem;
+  margin-top: 1rem;
+}
+#family {
+  border-top: 1px solid var(--frame);
+  margin-top: 1.25rem;
+  padding-top: 1.2rem;
+}
+#family h3 {
+  font-size: 1rem;
+}
+#versions button {
+  width: 100%;
+  padding-inline: 0.5rem;
+  margin-top: 0.6rem;
+  font-size: 0.86rem;
+  font-weight: 460;
+}
+@media (hover: hover) {
+  button:enabled:hover,
+  select:hover {
+    background-color: #302f2a;
+    border-color: #868072;
+  }
+  button.plain:hover,
+  button.star:hover,
+  button.identity:hover,
+  a:hover {
+    color: var(--signal);
+    border-color: transparent;
+    background: transparent;
+  }
+  .item:has(button:enabled:hover),
+  .item:focus-within {
+    background: var(--panel);
+  }
+}
+@container page (max-width: 52rem) {
+  #paging .gap,
+  #paging button[data-number] {
+    display: none;
+  }
+  #paging select {
+    margin: 0;
+    max-width: calc(100% - max(104px, 7rem));
+  }
+  .grid {
+    gap: 0.75rem;
+    grid-template-columns: minmax(0, 1fr) minmax(7rem, 15%) 18% 10% max(44px, 3rem);
+    padding-left: 0.4rem;
+  }
+  .identity {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
+}
+@container page (max-width: 41rem) {
+  .cap {
+    padding-block: 0.6rem;
+  }
+  .intro {
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+  .tools {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .tools > button {
+    padding-inline: 0.45rem;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+  .field {
+    grid-column: 1/-1;
+    padding-left: 0.7rem;
+  }
+  #filters {
+    gap: 0.75rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  }
+  .summary {
+    gap: 0.25rem 0.85rem;
+  }
+  .commands {
+    gap: 0 0.9rem;
+  }
+  .head {
+    display: none;
+  }
+  .item {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 0.8rem 0 1rem;
+    gap: 0.5rem 0.85rem;
+    align-items: start;
+  }
+  .item:first-child {
+    border-top: 0;
+  }
+  .identity {
+    flex: 1 0 calc(100% - max(44px, 3rem) - 0.85rem);
+    padding: 0;
+  }
+  .star {
+    order: 1;
+    width: max(44px, 3rem);
+  }
+  .rarity,
+  .event,
+  .vault {
+    order: 2;
+    font-size: 0.8rem;
+    max-width: 100%;
+  }
+  .event[aria-label] {
+    display: none;
+  }
+  .vault .sr {
+    position: static;
+    clip-path: none;
+    width: auto;
+    height: auto;
+    white-space: normal;
+  }
+  .vault .sr::after {
+    content: '· ';
+  }
+  .rarity {
+    gap: 0.4rem;
+  }
+  #sources {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  footer {
+    padding-top: 1rem;
+  }
+}
+@container page (max-width: 21rem) {
+  kbd {
+    display: none;
+  }
+  .tools > button {
+    font-size: 0.85rem;
+  }
+  .cap {
+    column-gap: 0.6rem;
+    font-size: 0.8rem;
+  }
+  .brand {
+    font-size: 0.85rem;
+  }
+  .identity {
+    flex-basis: calc(100% - max(44px, 3rem) - 1rem);
+  }
+}
+@container page (max-width: 15rem) {
+  .tools {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .field {
+    gap: 0.25rem;
+    padding-left: 0.35rem;
+  }
+  .field svg {
+    display: none;
+  }
+  #paging select {
+    max-width: 100%;
+    order: -1;
+    flex-basis: 100%;
+  }
+  .identity {
+    flex-basis: calc(100% - max(44px, 3rem) - 1rem);
+  }
+  .cap {
+    row-gap: 0.3rem;
+  }
+  h1 {
+    font-size: 1.18rem;
+  }
+}
+@media (max-width: 23rem) {
+  #versions button,
+  dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.15rem;
+  }
+  dl dd {
+    text-align: start;
+    margin-bottom: 0.45rem;
+  }
+}
+@media (max-height: 19rem) {
+  dialog[open] {
+    display: block;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
+@media (forced-colors: active) {
+  .star[aria-pressed='true'],
+  [aria-pressed='true'],
+  [aria-current] {
+    outline: 2px solid Highlight;
+  }
+}
+</style>
 </head>
 <body>
-
+  <div class="page">
+    <a class="skip" href="#results">Passer aux résultats</a>
     <header>
-        <h1>Deceit 1 Cosmetics</h1>
+      <div class="cap">
+        <p class="brand">Deceit <b>1</b></p>
+        <a href="#sources">Données et import</a>
+      </div>
+      <div class="intro">
+        <h1>Cosmétiques</h1>
+        <p id="coverage" aria-live="polite">Lecture du catalogue…</p>
+      </div>
+      <noscript>Active JavaScript pour consulter le tableau.</noscript>
     </header>
-
-    <div id="search-bar-container">
-        <input type="text" id="search-name" placeholder="Rechercher par nom de cosmétique..." autocomplete="off">
-    </div>
-
-    <div id="search-container">
+    <main>
+      <section role="search" aria-label="Rechercher un cosmétique" id="searchbar">
+        <div class="tools">
+          <div class="field">
+            <label class="sr" for="query">Nom, alias, personnage, événement ou numéro</label>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg>
+            <input id="query" type="search" placeholder="Nom, événement, #ID…" maxlength="130" autocomplete="off" spellcheck="false">
+            <kbd aria-hidden="true">/</kbd>
+            <button type="button" class="erase" id="erase" aria-label="Effacer la recherche" hidden>×</button>
+          </div>
+          <button type="button" id="starred" aria-pressed="false"><span aria-hidden="true">★</span> Favoris <span id="star-count">0</span></button>
+          <button type="button" id="filters-toggle" aria-expanded="false" aria-controls="filters">Filtres <span id="facet-count"></span><span class="chevron" aria-hidden="true"></span></button>
+        </div>
+        <div id="filters" hidden>
+          <label>Rareté<select id="rarity"></select></label>
+          <label>Événement<select id="event"></select></label>
+          <label>Année de l’événement<select id="year"></select></label>
+          <label>Dans le Vault<select id="vault"></select></label>
+          <label hidden>Équipement<select id="slot"></select></label>
+          <label hidden>Personnage<select id="owner"></select></label>
+        </div>
+        <div id="active" hidden></div>
+        <p class="warning" id="transient" hidden>Les favoris restent dans cet onglet. Le stockage de ce navigateur est indisponible.</p>
+      </section>
+      <section id="results" tabindex="-1" aria-labelledby="counter">
+        <div class="summary">
+          <h2 id="counter" role="status" aria-live="polite">Chargement…</h2>
+          <div class="commands">
+            <button type="button" class="plain" id="reset" hidden>Effacer les filtres</button>
+            <label id="include" hidden><input type="checkbox" id="metadata">Inclure personnage et équipement</label>
+            <button type="button" class="plain" id="export" disabled>Exporter en CSV <span aria-hidden="true">↓</span></button>
+          </div>
+        </div>
+        <div id="empty" hidden><h3 id="reason"></h3><p id="advice"></p><button id="restart" type="button">Voir le catalogue</button></div>
+        <div id="table" hidden>
+          <div class="head grid" aria-hidden="true">
+            <span>Nom et identifiant</span><span>Rareté</span><span>Événement</span><span>Vault</span>
+          </div>
+          <ol id="rows"></ol>
+        </div>
+        <nav id="paging" aria-label="Pages du catalogue"></nav>
+      </section>
+      <section id="sources" tabindex="-1" aria-labelledby="data-title">
         <div>
-            <select id="filter-rarity">
-                <option value="">Filtrer par Rareté</option>
-                <option value="legendary">Légendaire</option>
-                <option value="rare">Rare</option>
-                <option value="uncommon">Peu commun</option>
-                <option value="common">Commun</option>
-            </select>
-            <select id="filter-date">
-                <option value="">Filtrer par Date</option>
-            </select>
-            <select id="filter-event">
-                <option value="">Filtrer par Événement</option>
-            </select>
-            <button id="reset-filters-button">Réinitialiser les filtres</button>
+          <h2 id="data-title">Données et import</h2>
+          <p>Les valeurs viennent de l’archive <a href="https://github.com/BaselineGG/DeceitAPI/blob/master/resources/unlocks.csv" target="_blank" rel="noopener noreferrer">DeceitAPI</a>. « Vault » indique le classement dans cette archive. La disponibilité en jeu peut avoir changé.</p>
+          <p>Charge un <code>unlocks.csv</code> ou ajoute un index JSON de Deceit Skins pour identifier les personnages et les équipements. Les fichiers restent dans cet onglet.</p>
+          <p id="source-name"></p>
         </div>
-        <div id="results-count"></div>
+        <div class="loaders">
+          <button id="import-csv" type="button">Ouvrir un CSV</button>
+          <button id="import-index" type="button" disabled>Ajouter l’index Skins</button>
+          <button id="reload" type="button" class="plain" hidden>Recharger la source</button>
+          <input type="file" id="csv-input" hidden accept=".csv,text/csv">
+          <input type="file" id="index-input" hidden accept=".json,application/json">
+        </div>
+        <p id="message" role="status"></p>
+      </section>
+    </main>
+    <footer><span>Création originale par achhille avec Gemini</span><span><a href="https://deceit.gg/" rel="noopener noreferrer" target="_blank">Deceit</a><a href="https://discord.com/servers/deceit-fr-794586857421799474" rel="noopener noreferrer" target="_blank">Discord Deceit FR</a></span></footer>
+  </div>
+  <dialog id="sheet" aria-labelledby="name">
+    <div class="dialog-head"><span id="number"></span><button class="plain" id="close" type="button" autofocus>Fermer <span aria-hidden="true">×</span></button></div>
+    <div class="scroll">
+      <h2 id="name"></h2>
+      <div id="attributes"></div>
+      <p class="scope">La colonne Vault décrit l’archive. Elle ne confirme pas la disponibilité actuelle.</p>
+      <div id="family"><h3>Autres entrées du même nom</h3><ul id="versions"></ul><button id="more" type="button" hidden>Voir la suite</button></div>
     </div>
+  </dialog>
+  <script type="application/json" id="embedded">null</script>
+  <script>
+(() => {
+'use strict';
+const url =
+  'https://raw.githubusercontent.com/BaselineGG/DeceitAPI/refs/heads/master/resources/unlocks.csv';
+const columns = [
+  'Global ID',
+  'Alias',
+  'Rarity',
+  'Default Unlock',
+  'Base Reward',
+  'Exclusive',
+  'Event',
+  'Event Year',
+  'Collection ID',
+  'Vault',
+];
+const rarityLabels = new Map([
+  ['Legendary', 'Légendaire'],
+  ['Rare', 'Rare'],
+  ['Uncommon', 'Peu commun'],
+  ['Common', 'Commun'],
+]);
+const events = new Map([
+  ['Christmas', 'Noël'],
+  ['Easter', 'Pâques'],
+  ['Summer', 'Été'],
+  ['Halloween', 'Halloween'],
+  ['Birthday', 'Anniversaire'],
+  ['Valentines', 'Saint-Valentin'],
+  ["St Patrick's", 'Saint-Patrick'],
+]);
+const slots = new Map([
+  ['outfit', 'Tenue'],
+  ['hair', 'Coiffure'],
+  ['headAccessory', 'Accessoire de tête'],
+  ['wristband', 'Bracelet'],
+  ['pistol', 'Pistolet'],
+  ['knife', 'Couteau'],
+  ['terror', 'Terreur'],
+]);
+const aliases = new Map([
+  ['Black_Beanie', 'bonnet noir black bonnet'],
+  ['Blue_Beanie', 'bonnet bleu blue bonnet'],
+  ['Blue_Partyhat', 'chapeau de fête bleu blue party hat'],
+  ['Boater', 'canotier'],
+  ['Black_Cat_Ears', 'oreilles de chat noir black cat ears'],
+  ['Afro', 'afro hair cheveux afro'],
+]);
+const maxBytes = 3 * 1024 * 1024;
+const fold = (text) =>
+  String(text)
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .toLowerCase()
+    .replaceAll('œ', 'oe')
+    .replaceAll('æ', 'ae')
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim();
+const flag = (value) => (value === 'TRUE' ? 'Oui' : value === 'FALSE' ? 'Non' : 'Non renseigné');
+const printable = (alias) => alias.replaceAll('_', ' ').trim();
+const sameName = (name) => printable(name).toLowerCase();
+const bad = (message) => {
+  throw Error(message);
+};
 
-    <div id="cosmetics-container">
-        </div>
+// Read complete quoted fields (including embedded newlines) before indexing by header.
+function records(text) {
+  const output = [];
+  let row = [],
+    field = '',
+    quoted = false,
+    closed = false;
+  const finish = () => {
+    if (row.length >= 64 || field.length > 2048) bad('Champ trop long ou ligne trop large.');
+    row.push(field);
+    field = '';
+    closed = false;
+  };
+  const store = () => {
+    finish();
+    if (row.some((f) => f.trim())) output.push(row);
+    if (output.length > 20001) bad('Le catalogue dépasse 20 000 lignes.');
+    row = [];
+  };
+  for (let i = text.charCodeAt(0) === 0xfeff ? 1 : 0; i < text.length; i++) {
+    const c = text[i];
+    if (quoted) {
+      if (c !== '"') field += c;
+      else if (text[i + 1] === '"') {
+        field += '"';
+        i++;
+      } else {
+        quoted = false;
+        closed = true;
+      }
+    } else if (c === ',') finish();
+    else if (c === '\r' || c === '\n') {
+      if (c === '\r' && text[i + 1] === '\n') i++;
+      store();
+    } else if (c === '"' && !field && !closed) quoted = true;
+    else if (closed || c === '"') bad('Guillemet inattendu dans le CSV.');
+    else field += c;
+    if (field.length > 2048) bad('Champ trop long dans le CSV.');
+  }
+  if (quoted) bad('Guillemet non refermé dans le CSV.');
+  store();
+  return output;
+}
 
-    <div id="pagination-container"> </div>
+function parseCSV(text) {
+  if (typeof text !== 'string' || text.length > maxBytes || /[\0\ufffd]/.test(text))
+    bad('CSV trop lourd ou encodage illisible. Utilise UTF-8.');
+  const [raw, ...rows] = records(text);
+  if (!raw?.length) bad('Le fichier est vide.');
+  const headers = raw.map((x) => x.trim().toLowerCase());
+  if (new Set(headers).size !== headers.length) bad('Deux colonnes ont le même nom.');
+  const keys = columns.map((k) => headers.indexOf(k.toLowerCase()));
+  if (keys.includes(-1))
+    bad('Colonne manquante dans le CSV Deceit 1 — ' + columns[keys.indexOf(-1)] + '.');
+  if (!rows.length) bad('Le tableau ne contient aucun cosmétique.');
+  const ids = new Set();
+  return rows.map((row, i) => {
+    const invalid = (reason) => bad('Entrée ' + (i + 1) + ' — ' + reason);
+    if (row.length !== headers.length) invalid('nombre de colonnes incorrect.');
+    const raw = keys.map((k) => row[k].trim());
+    const [id, alias, rarity, initial, base, exclusive, event, year, collection, vault] = raw;
+    if (!/^[1-9]\d{0,11}$/.test(id) || ids.has(id)) invalid('identifiant invalide ou répété.');
+    if (!printable(alias) || !rarityLabels.has(rarity)) invalid('nom ou rareté non reconnu.');
+    if (year && !/^\d{4}$/.test(year)) invalid('année illisible.');
+    if ([initial, base, exclusive, vault].some((v) => !['TRUE', 'FALSE', ''].includes(v)))
+      invalid('indicateur inconnu.');
+    ids.add(id);
+    return {
+      id,
+      alias,
+      name: printable(alias),
+      rarity,
+      initial,
+      base,
+      exclusive,
+      event,
+      occasion: events.get(event) || event,
+      year,
+      collection,
+      vault,
+      raw,
+    };
+  });
+}
 
-    <footer>
-        <p id="header-subtitle" style="margin-bottom: 10px;">Catalogue des cosmétiques de Deceit 1 <br> <span style="font-size:0.8em;">(dernière mise à jour le 5 mars 2025)</span></p>
-        <p style="margin-bottom: 15px;">Site officiel de Deceit : <a href="https://deceit.gg/" target="_blank">deceit.gg</a></p>
-        Données fournies par <a href="https://github.com/BaselineGG/DeceitAPI" target="_blank">DeceitAPI</a>.
-        <div class="creator-info">
-            <img class="creator-profile-image" src="pp.png" alt="Profil de achhille">
-            <div class="creator-text">
-                Créé par achhille (et un peu Gemini aussi)<br>
-                <a href="https://discord.com/servers/deceit-fr-794586857421799474" target="_blank">Discord Deceit FR</a>
-            </div>
-        </div>
-    </footer>
+function association(data) {
+  const table = new Map();
+  if (!data) return table;
+  if (
+    data.format !== 'deceit-skins-index-v1' ||
+    !Array.isArray(data.rows) ||
+    !data.rows.length ||
+    data.rows.length > 20000
+  )
+    bad('Utilise un index de métadonnées créé par Deceit Skins.');
+  for (const row of data.rows) {
+    const { globalId, name, character, rarity, event, year, slot } = row ?? {};
+    if (
+      !Number.isSafeInteger(globalId) ||
+      globalId < 1 ||
+      table.has(String(globalId)) ||
+      [name, character, slot, rarity, event].some((x) => typeof x !== 'string' || x.length > 180) ||
+      !name ||
+      !rarityLabels.has(rarity) ||
+      !(year === null || Number.isInteger(year))
+    )
+      bad('Cet index contient un identifiant répété ou une entrée invalide.');
+    const [key, terror] = slot.split(':');
+    if (!slots.has(key) || (key === 'terror' ? !/^terror:[a-z]+$/.test(slot) : key !== slot))
+      bad('Équipement non reconnu dans l’index.');
+    table.set(String(globalId), {
+      name,
+      rarity,
+      event,
+      year: String(year ?? ''),
+      slot: slots.get(key),
+      owner: terror ? terror[0].toUpperCase() + terror.slice(1) : character,
+    });
+  }
+  return table;
+}
 
-    <script>
-        /* === JavaScript === */
-        document.addEventListener('DOMContentLoaded', async () => {
-            const cosmeticsDataUrl = 'https://raw.githubusercontent.com/BaselineGG/DeceitAPI/refs/heads/master/resources/unlocks.csv';
-            const cosmeticsContainer = document.getElementById('cosmetics-container');
-            const searchNameInput = document.getElementById('search-name');
-            const filterRaritySelect = document.getElementById('filter-rarity');
-            const filterDateSelect = document.getElementById('filter-date');
-            const filterEventSelect = document.getElementById('filter-event');
-            const paginationContainer = document.getElementById('pagination-container');
-            const resultsCountElement = document.getElementById('results-count');
-            const resetFiltersButton = document.getElementById('reset-filters-button');
+function catalogue(records, index) {
+  const lookup = association(index);
+  const groups = new Map();
+  let matches = 0,
+    conflicts = 0;
+  const items = records.map((record) => {
+    const { id, name, alias, event, year, rarity, occasion } = record;
+    const ref = lookup.get(id);
+    let owner = '',
+      slot = '';
+    if (ref) {
+      if (
+        sameName(ref.name) === sameName(alias) &&
+        rarity === ref.rarity &&
+        event === ref.event &&
+        year === ref.year
+      ) {
+        matches++;
+        owner = ref.owner;
+        slot = ref.slot;
+      } else conflicts++;
+    }
+    const family = sameName(alias);
+    const search = fold(
+      [
+        name,
+        id,
+        aliases.get(alias),
+        rarity,
+        rarityLabels.get(rarity),
+        event,
+        occasion,
+        year,
+        owner,
+        slot,
+      ].join(' '),
+    );
+    const result = { ...record, owner, slot, search, family };
+    if (!groups.has(family)) groups.set(family, []);
+    groups.get(family).push(result);
+    return result;
+  });
+  if (index && !matches) bad('Aucune entrée de l’index ne correspond à ce CSV.');
+  return { items, groups, matches, conflicts, onlyInIndex: lookup.size - matches - conflicts };
+}
 
-            let cosmetics = [];
-            let currentFilteredCosmetics = [];
-            const cosmeticsPerPage = 24;
-            let currentPage = 1;
-            const paginationPageRange = 3;
+function filter(items, state, stars) {
+  const id = /^\s*#(\d+)\s*$/.exec(state.query)?.[1];
+  const terms = fold(state.query).split(' ').filter(Boolean);
+  const equal = (filter, value) => !filter || filter === value;
+  return items.filter(
+    (row) =>
+      (!state.starred || stars.has(row.id)) &&
+      equal(state.rarity, row.rarity) &&
+      equal(state.year, row.year) &&
+      equal(state.event, row.event) &&
+      equal(state.vault, row.vault || 'unknown') &&
+      equal(state.owner, row.owner) &&
+      equal(state.slot, row.slot || 'unknown') &&
+      (id ? id === row.id : terms.every((term) => row.search.includes(term))),
+  );
+}
 
-            // Dictionnaire des alias de cosmétiques (Nom CSV -> [alias1, alias2, ...])
-            const cosmeticAliases = {
-                "Black_Beanie": ["bonnet noir", "black bonnet"],
-                "Blue_Beanie": ["bonnet bleu", "blue bonnet"],
-                "Blue_Partyhat": ["chapeau de fête bleu", "blue party hat"],
-                "Boater": ["canotier"],
-                "Black_Cat_Ears": ["oreilles de chat noir", "black cat ears"],
-                "Afro": ["afro hair", "cheveux afro"]
-                // Ajoutez ici les alias pour les autres cosmétiques si nécessaire
-            };
+// Preserve the ten fields. Prefix formula-like strings before opening in a spreadsheet.
+function exportCSV(rows, withMetadata = false) {
+  const field = (value) => {
+    const safe = /^[\s\u0000-\u001f]*[+=@-]/u.test(value) ? "'" + value : value;
+    return '"' + safe.replaceAll('"', '""') + '"';
+  };
+  const headings = withMetadata ? [...columns, 'Character', 'Equipment (fr)'] : columns;
+  const values = rows.map((row) => (withMetadata ? [...row.raw, row.owner, row.slot] : row.raw));
+  return '\ufeff' + [headings, ...values].map((row) => row.map(field).join(',')).join('\r\n') + '\r\n';
+}
 
+const $ = (id) => document.getElementById(id);
+const fmt = new Intl.NumberFormat('fr-FR');
+const count = (n, label, plural = label + 's') => fmt.format(n) + ' ' + (n > 1 ? plural : label);
+const limit = 24;
+const facets = ['rarity', 'event', 'year', 'vault', 'slot', 'owner'];
+const storageKey = 'deceit1-cosmetics-favorites-v1';
+const seed = JSON.parse($('embedded').textContent);
+const base = { query: '', starred: false };
+const state = { ...base };
+let stars = new Set();
+let data = null,
+  rows = null,
+  index = null,
+  selected = [],
+  page = 1,
+  request = 0,
+  controller = null;
+let opener = null;
+let origin = '';
+let persistence = true;
+function stored() {
+  const saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
+  if (!Array.isArray(saved) || saved.length > 20000) throw Error();
+  return new Set(saved.filter((id) => typeof id === 'string' && /^[1-9]\d{0,11}$/.test(id)));
+}
+function transient() {
+  persistence = false;
+  $('transient').hidden = false;
+}
+try {
+  stars = stored();
+} catch {
+  transient();
+}
+window.addEventListener('storage', (event) => {
+  if (!persistence || (event.key !== storageKey && event.key !== null)) return;
+  try {
+    stars = stored();
+  } catch {
+    transient();
+    return;
+  }
+  const focused = document.activeElement;
+  const id = focused.closest?.('[data-id]')?.dataset.id;
+  update(false);
+  if (id) {
+    const item = [...$('rows').children].find((row) => row.dataset.id === id);
+    (item?.querySelector(focused.matches('.star') ? '.star' : '.identity') || $('starred')).focus({
+      preventScroll: true,
+    });
+  }
+});
 
-            async function loadCosmetics() {
-                try {
-                    const response = await fetch(cosmeticsDataUrl);
-                    const csvData = await response.text();
-                    cosmetics = parseCSV(csvData);
+function el(name, cls = '', text) {
+  const node = document.createElement(name);
+  if (cls) node.className = cls;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+function control(text, label, action, cls = '') {
+  const button = el('button', cls, text);
+  button.type = 'button';
+  if (label) button.setAttribute('aria-label', label);
+  button.addEventListener('click', action);
+  return button;
+}
+function favorite(row) {
+  const on = stars.has(row.id);
+  const btn = control(
+    on ? '★' : '☆',
+    'Favori pour ' + row.name + ', n° ' + row.id,
+    () => {
+      if (persistence)
+        try {
+          stars = stored();
+        } catch {
+          transient();
+        }
+      if (on) stars.delete(row.id);
+      else stars.add(row.id);
+      if (persistence)
+        try {
+          if (stars.size > 20000) throw Error();
+          localStorage.setItem(storageKey, JSON.stringify([...stars]));
+        } catch {
+          transient();
+        }
+      const pos = [...$('rows').children].indexOf(btn.closest('li'));
+      update(false);
+      const target = $('rows').children[Math.min(pos, $('rows').children.length - 1)];
+      (target?.querySelector('.star') || $('starred')).focus({ preventScroll: true });
+    },
+    'star',
+  );
+  btn.title = on ? 'Retirer des favoris' : 'Ajouter aux favoris';
+  btn.setAttribute('aria-pressed', String(on));
+  return btn;
+}
+function rarityView(row) {
+  const label = el('span', 'rarity', rarityLabels.get(row.rarity));
+  label.dataset.value = row.rarity;
+  return label;
+}
+function caption(row) {
+  return [row.owner, row.slot].filter(Boolean).join(' · ');
+}
+function rowFor(row) {
+  const li = el('li', 'grid item');
+  li.dataset.id = row.id;
+  const title = control(
+    '',
+    [row.name, 'n° ' + row.id, caption(row)].filter(Boolean).join(' · '),
+    () => open(row, title),
+    'identity',
+  );
+  const parts = el('span');
+  parts.append(el('strong', '', row.name));
+  const aliases = data.groups.get(row.family).length;
+  parts.append(
+    el(
+      'span',
+      'sub',
+      [caption(row), aliases > 1 ? count(aliases, 'entrée du même nom', 'entrées du même nom') : '']
+        .filter(Boolean)
+        .join(' · '),
+    ),
+  );
+  title.append(el('span', 'id', '#' + row.id), parts);
+  const occasion = [row.occasion, row.year].filter(Boolean).join(' ');
+  const event = el('span', 'event', occasion || '—');
+  if (!occasion) event.setAttribute('aria-label', 'Aucun événement renseigné');
+  const vault = el('span', 'vault');
+  vault.append(el('span', 'sr', 'Vault '), el('span', 'badge', flag(row.vault)));
+  li.append(title, rarityView(row), event, vault, favorite(row));
+  return li;
+}
 
-                    // Traduction des noms d'événements et récupération des dates/événements uniques
-                    const uniqueDatesSet = new Set();
-                    const uniqueEventsSet = new Set();
+function open(row, button) {
+  if (!$('sheet').open) opener = button;
+  $('name').textContent = row.name;
+  $('number').textContent = 'Global ID · ' + row.id;
+  const dl = el('dl');
+  const fields = [
+    ['Alias', row.alias],
+    ['Rareté', rarityLabels.get(row.rarity)],
+    ['Personnage', row.owner],
+    ['Équipement', row.slot],
+    ['Dans le Vault', flag(row.vault)],
+    ['Débloqué par défaut', flag(row.initial)],
+    ['Récompense de base', flag(row.base)],
+    ['Exclusif', flag(row.exclusive)],
+    ['Événement', row.occasion],
+    ['Année de l’événement', row.year],
+    ['Nº de collection', row.collection],
+  ];
+  for (const [key, value] of fields) if (value) dl.append(el('dt', '', key), el('dd', '', value));
+  $('attributes').replaceChildren(dl);
+  const family = data.groups.get(row.family).filter((other) => other !== row);
+  $('family').hidden = !family.length;
+  $('versions').replaceChildren();
+  const more = $('more');
+  function nextVersions() {
+    const start = $('versions').childElementCount;
+    for (const other of family.slice(start, start + limit)) {
+      const li = el('li');
+      const btn = control('', null, () => open(other, opener));
+      btn.append(
+        el('span', 'id', '#' + other.id),
+        el(
+          'span',
+          '',
+          [caption(other), rarityLabels.get(other.rarity), other.occasion, other.year]
+            .filter(Boolean)
+            .join(' · '),
+        ),
+      );
+      li.append(btn);
+      $('versions').append(li);
+    }
+    more.hidden = $('versions').childElementCount >= family.length;
+    if (start) $('versions').children[start]?.querySelector('button').focus();
+  }
+  more.onclick = nextVersions;
+  nextVersions();
+  if (!$('sheet').open) $('sheet').showModal();
+  $('close').focus({ preventScroll: true });
+  $('sheet').querySelector('.scroll').scrollTop = 0;
+}
+$('close').addEventListener('click', () => $('sheet').close());
+$('sheet').addEventListener('close', () => {
+  if ($('sheet').open) return;
+  if (opener?.isConnected) opener.focus({ preventScroll: true });
+  else $('query').focus();
+  opener = null;
+});
 
-                    cosmetics.forEach(cosmetic => {
-                        if (cosmetic.date && cosmetic.date !== 'N/A' && cosmetic.date !== '') {
-                            uniqueDatesSet.add(cosmetic.date);
-                        }
-                        if (cosmetic.event && cosmetic.event !== 'N/A' && cosmetic.event !== '') {
-                            let translatedEvent = cosmetic.event;
-                            if (translatedEvent.toLowerCase() === 'christmas') {
-                                translatedEvent = 'Noël';
-                            } else if (translatedEvent.toLowerCase() === 'easter') {
-                                translatedEvent = 'Pâques';
-                            } else if (translatedEvent.toLowerCase() === 'summer') {
-                                translatedEvent = 'Été';
-                            }
-                            cosmetic.event = translatedEvent;
-                            uniqueEventsSet.add(translatedEvent);
-                        }
-                    });
+function pageTurn(number) {
+  page = number;
+  draw();
+  $('results').focus({ preventScroll: true });
+  $('results').scrollIntoView({ block: 'start' });
+}
+function draw() {
+  if (!data) return;
+  const total = Math.ceil(selected.length / limit);
+  page = Math.max(1, Math.min(page, total));
+  const first = (page - 1) * limit;
+  const group = selected.slice(first, first + limit);
+  $('rows').start = first + 1;
+  $('rows').replaceChildren(...group.map(rowFor));
+  $('table').hidden = !group.length;
+  $('empty').hidden = !!group.length;
+  $('counter').textContent =
+    count(selected.length, 'entrée') +
+    (selected.length !== data.items.length ? ' sur ' + fmt.format(data.items.length) : '');
+  $('export').disabled = !group.length;
+  if (!group.length) {
+    const firstStar = state.starred && !$('starred').dataset.amount;
+    $('reason').textContent = firstStar ? 'Aucun favori pour l’instant' : 'Aucune entrée trouvée';
+    $('advice').textContent = firstStar
+      ? 'Clique sur une étoile pour retrouver une entrée ici.'
+      : 'Essaie un nom plus court ou enlève un filtre.';
+    $('restart').textContent = 'Voir le catalogue';
+  }
+  const nav = $('paging');
+  nav.replaceChildren();
+  if (total <= 1) return;
+  const prev = control('←', 'Page précédente', () => pageTurn(page - 1));
+  const next = control('→', 'Page suivante', () => pageTurn(page + 1));
+  prev.disabled = page <= 1;
+  next.disabled = page >= total;
+  nav.append(prev);
+  let last = 0;
+  for (const n of [1, page - 1, page, page + 1, total]) {
+    if (n <= last || n > total) continue;
+    if (n > last + 1) nav.append(el('span', 'gap', '…'));
+    const btn = control(String(n), 'Page ' + n, () => pageTurn(n));
+    btn.dataset.number = n;
+    if (n === page) btn.setAttribute('aria-current', 'page');
+    nav.append(btn);
+    last = n;
+  }
+  const jump = el('select');
+  jump.setAttribute('aria-label', 'Aller à la page');
+  jump.replaceChildren(
+    ...Array.from({ length: total }, (_, i) => new Option('Page ' + (i + 1) + ' sur ' + total, i + 1)),
+  );
+  jump.value = String(page);
+  jump.onchange = () => pageTurn(Number(jump.value));
+  nav.append(jump, next);
+}
 
-                    const uniqueDatesArray = Array.from(uniqueDatesSet).sort();
-                    const uniqueEventsArray = Array.from(uniqueEventsSet).sort();
-
-                    populateDropdown(filterDateSelect, uniqueDatesArray, 'Filtrer par Date');
-                    populateDropdown(filterEventSelect, uniqueEventsArray, 'Filtrer par Événement');
-
-                    currentFilteredCosmetics = [...cosmetics];
-                    displayCosmetics(currentFilteredCosmetics, currentPage);
-                    generatePaginationButtons(currentFilteredCosmetics, currentPage);
-                    updateResultsCount(currentFilteredCosmetics.length);
-
-
-                    searchNameInput.addEventListener('input', filterCosmetics); // Écouteur sur l'input de recherche - MAINTENANT ICI
-                    filterRaritySelect.addEventListener('change', filterCosmetics);
-                    filterDateSelect.addEventListener('change', filterCosmetics);
-                    filterEventSelect.addEventListener('change', filterCosmetics);
-                    resetFiltersButton.addEventListener('click', resetFilters);
-
-
-                } catch (error) {
-                    console.error('Error fetching or parsing CSV data:', error);
-                    cosmeticsContainer.innerHTML = '<p>Erreur lors du chargement des cosmétiques.</p>';
-                }
-            }
-
-            function populateDropdown(selectElement, optionsArray, defaultOptionText) {
-                const defaultOption = document.createElement('option');
-                defaultOption.value = '';
-                defaultOption.textContent = defaultOptionText;
-                selectElement.appendChild(defaultOption);
-
-                optionsArray.forEach(optionText => {
-                    const optionElement = document.createElement('option');
-                    optionElement.value = optionText;
-                    optionElement.textContent = optionText;
-                    selectElement.appendChild(optionElement);
-                });
-            }
-
-            function parseCSV(csvText) {
-                const lines = csvText.split('\n').slice(1);
-                return lines.map(line => {
-                    const columns = line.split(',');
-                    const cosmetic = {
-                        itemId: columns[0],
-                        name: columns[1],
-                        type: columns[2],
-                        rarity: columns[3],
-                        vault: columns[4],
-                        supply: columns[5],
-                        event: columns[6],
-                        date: columns[7],
-                        image: columns[8]
-                    };
-                    cosmetic.aliases = cosmeticAliases[cosmetic.name] || []; // Ajout des alias
-                    return cosmetic;
-                }).filter(cosmetic => cosmetic.itemId);
-            }
-
-            function displayCosmetics(cosmeticsToDisplay, page) {
-                cosmeticsContainer.innerHTML = '';
-                if (cosmeticsToDisplay.length === 0) {
-                    cosmeticsContainer.innerHTML = '<p>Aucun cosmétique trouvé pour cette recherche.</p>';
-                    paginationContainer.innerHTML = '';
-                    updateResultsCount(0);
-                    return;
-                }
-
-                const startIndex = (page - 1) * cosmeticsPerPage;
-                const endIndex = startIndex + cosmeticsPerPage;
-                const pagedCosmetics = cosmeticsToDisplay.slice(startIndex, endIndex);
-
-                pagedCosmetics.forEach(cosmetic => {
-                    const cosmeticDiv = document.createElement('div');
-                    cosmeticDiv.className = 'cosmetic-item';
-
-                    const namePara = document.createElement('p');
-                    namePara.className = 'cosmetic-name';
-                    namePara.textContent = cosmetic.name.replace(/_/g, ' ');
-                    cosmeticDiv.appendChild(namePara);
-
-                    const detailsDiv = document.createElement('div');
-                    detailsDiv.className = 'cosmetic-details';
-
-                    let rarityDot = '';
-                    let rarityClass = '';
-                    let rarityText = cosmetic.type;
-                    let rarityTextFr = '';
-
-                    switch (cosmetic.type ? cosmetic.type.toLowerCase() : '') {
-                        case 'legendary': rarityClass = 'rarity-legendary'; rarityDot = `<span class="rarity-dot rarity-legendary"></span>`; rarityTextFr = 'Légendaire'; break;
-                        case 'rare': rarityClass = 'rarity-rare'; rarityDot = `<span class="rarity-dot rarity-rare"></span>`; rarityTextFr = 'Rare'; break;
-                        case 'uncommon': rarityClass = 'rarity-uncommon'; rarityDot = `<span class="rarity-dot rarity-uncommon"></span>`; rarityTextFr = 'Peu commun'; break;
-                        case 'common': rarityClass = 'rarity-common'; rarityDot = `<span class="rarity-dot rarity-common"></span>`; rarityTextFr = 'Commun'; break;
-                        default: rarityDot = ''; rarityTextFr = 'Inconnue';
-                    }
-
-                    let vaultTextFr = '';
-                    if (cosmetic.vault.toLowerCase() === 'true') {
-                        vaultTextFr = 'Non Obtensible';
-                    } else if (cosmetic.vault.toLowerCase() === 'false') {
-                        vaultTextFr = 'Obtensible';
-                    } else {
-                        vaultTextFr = 'Information non disponible';
-                    }
-
-                    let detailsHTML = `
-                        Rareté: ${rarityDot} ${rarityTextFr}<br>  <div class="vault-status">Vault: <span class="vault-${cosmetic.vault.toLowerCase()}">${vaultTextFr}</span></div>
-                    `;
-                     if (cosmetic.event && cosmetic.event !== 'N/A' && cosmetic.event !== '') {
-                        detailsHTML += `Événement: ${cosmetic.event}<br>`;
-                    }
-                    if (cosmetic.date && cosmetic.date !== 'N/A' && cosmetic.date !== '') {
-                        detailsHTML += `Date de sortie: ${cosmetic.date}`;
-                    }
-
-                    detailsDiv.innerHTML = detailsHTML;
-                    cosmeticDiv.appendChild(detailsDiv);
-                    cosmeticsContainer.appendChild(cosmeticDiv);
-                });
-
-                generatePaginationButtons(cosmeticsToDisplay, page);
-            }
-
-            function filterCosmetics() {
-                const searchTerm = searchNameInput.value.toLowerCase();
-                const filterRarity = filterRaritySelect.value;
-                const filterDate = filterDateSelect.value.toLowerCase();
-                const filterEvent = filterEventSelect.value.toLowerCase();
-
-                currentFilteredCosmetics = cosmetics.filter(cosmetic => {
-                    const nameMatch = cosmetic.name.toLowerCase().includes(searchTerm) || cosmetic.aliases.some(alias => alias.toLowerCase().includes(searchTerm)); // Recherche par alias
-                    const rarityMatch = filterRarity ? cosmetic.type.toLowerCase() === filterRarity : true;
-                    const dateMatch = filterDate ? cosmetic.date.toLowerCase() === filterDate : true;
-                    const eventMatch = filterEvent ? cosmetic.event.toLowerCase() === filterEvent : true;
-
-                    return nameMatch && rarityMatch && dateMatch && eventMatch;
-                });
-                currentPage = 1;
-                displayCosmetics(currentFilteredCosmetics, currentPage);
-                generatePaginationButtons(currentFilteredCosmetics, currentPage);
-                updateResultsCount(currentFilteredCosmetics.length);
-            }
-
-            function generatePaginationButtons(cosmeticsList, currentPage) {
-                paginationContainer.innerHTML = '';
-                const totalPages = Math.ceil(cosmeticsList.length / cosmeticsPerPage);
-
-                if (totalPages <= 1) return;
-
-                const prevButton = document.createElement('button');
-                prevButton.className = 'pagination-button';
-                prevButton.textContent = 'Précédent';
-                prevButton.disabled = currentPage === 1;
-                prevButton.addEventListener('click', () => {
-                    if (currentPage > 1) {
-                        currentPage--;
-                        displayCosmetics(cosmeticsList, currentPage);
-                        updatePaginationButtons(currentPage, totalPages);
-                    }
-                });
-                paginationContainer.appendChild(prevButton);
-
-                if (totalPages <= 7) {
-                    for (let i = 1; i <= totalPages; i++) {
-                        paginationContainer.appendChild(createPageButton(i, currentPage, cosmeticsList, totalPages));
-                    }
-                } else {
-                    paginationContainer.appendChild(createPageButton(1, currentPage, cosmeticsList, totalPages));
-
-                    if (currentPage > 3) {
-                        const dots = document.createElement('span');
-                        dots.textContent = '...';
-                        paginationContainer.appendChild(dots);
-                    }
-
-                    const startPage = Math.max(2, currentPage - paginationPageRange);
-                    const endPage = Math.min(totalPages - 1, currentPage + paginationPageRange);
-                    for (let i = startPage; i <= endPage; i++) {
-                        paginationContainer.appendChild(createPageButton(i, currentPage, cosmeticsList, totalPages));
-                    }
-
-                    if (currentPage < totalPages - 2) {
-                        const dots = document.createElement('span');
-                        dots.textContent = '...';
-                        paginationContainer.appendChild(dots);
-                    }
-
-                    paginationContainer.appendChild(createPageButton(totalPages, currentPage, cosmeticsList, totalPages));
-                }
-
-                const nextButton = document.createElement('button');
-                nextButton.className = 'pagination-button';
-                nextButton.textContent = 'Suivant';
-                nextButton.disabled = currentPage === totalPages;
-                nextButton.addEventListener('click', () => {
-                    if (currentPage < totalPages) {
-                        currentPage++;
-                        displayCosmetics(cosmeticsList, currentPage);
-                        updatePaginationButtons(currentPage, totalPages);
-                    }
-                });
-                paginationContainer.appendChild(nextButton);
-            }
-
-            function createPageButton(pageNumber, currentPage, cosmeticsList, totalPages) {
-                const pageButton = document.createElement('button');
-                pageButton.className = 'pagination-button';
-                pageButton.textContent = pageNumber;
-                if (pageNumber === currentPage) {
-                    pageButton.classList.add('active');
-                }
-                pageButton.addEventListener('click', () => {
-                    currentPage = pageNumber;
-                    displayCosmetics(cosmeticsList, currentPage);
-                    updatePaginationButtons(currentPage, totalPages);
-                });
-                return pageButton;
-            }
-
-            function updatePaginationButtons(currentPage, totalPages) {
-                const buttons = paginationContainer.querySelectorAll('.pagination-button');
-                buttons.forEach(button => {
-                    if (button.textContent === 'Précédent') {
-                        button.disabled = currentPage === 1;
-                    } else if (button.textContent === 'Suivant') {
-                        button.disabled = currentPage === totalPages;
-                    } else {
-                        button.classList.remove('active');
-                        if (parseInt(button.textContent) === currentPage) {
-                            button.classList.add('active');
-                        }
-                    }
-                });
-            }
-
-            function updateResultsCount(count) {
-                resultsCountElement.textContent = `Cosmétiques affichés : ${count}`;
-            }
-
-            function resetFilters() {
-                searchNameInput.value = '';
-                filterRaritySelect.value = '';
-                filterDateSelect.value = '';
-                filterEventSelect.value = '';
-                filterCosmetics();
-            }
-
-
-            loadCosmetics();
+function chips() {
+  const active = facets.filter((k) => state[k]);
+  $('active').replaceChildren(
+    ...active.map((key) => {
+      const label = $(key).selectedOptions[0].textContent;
+      return control(
+        label + ' ×',
+        'Retirer le filtre ' + label,
+        () => {
+          $(key).value = '';
+          update();
+          $('filters-toggle').focus();
+        },
+        'remove',
+      );
+    }),
+  );
+  $('active').hidden = !active.length;
+  $('facet-count').textContent = active.length || '';
+  $('reset').hidden = !active.length && !state.query && !state.starred;
+  $('erase').hidden = !state.query;
+  document.querySelector('kbd').hidden = Boolean(state.query);
+  $('starred').setAttribute('aria-pressed', String(state.starred));
+}
+function update(reset = true) {
+  state.query = $('query').value;
+  for (const key of facets) state[key] = $(key).value;
+  chips();
+  if (!data) return;
+  if (reset) page = 1;
+  const n = data.items.filter((row) => stars.has(row.id)).length;
+  $('star-count').textContent = fmt.format(n);
+  $('starred').dataset.amount = n ? String(n) : '';
+  selected = filter(data.items, state, stars);
+  draw();
+}
+function reset() {
+  $('query').value = '';
+  for (const key of facets) $(key).value = '';
+  state.starred = false;
+  update();
+  $('query').focus();
+}
+function setupFilters() {
+  for (const key of facets) {
+    const select = $(key);
+    const choices = new Map();
+    for (const row of data.items) {
+      const value = row[key];
+      if (!value) continue;
+      const label =
+        key === 'rarity'
+          ? rarityLabels.get(value)
+          : key === 'event'
+            ? row.occasion
+            : key === 'vault'
+              ? 'Vault · ' + flag(value)
+              : value;
+      choices.set(value, label);
+    }
+    const list = [...choices].sort(
+      (a, b) => a[1].localeCompare(b[1], 'fr', { numeric: true }) * (key === 'year' ? -1 : 1),
+    );
+    if (key === 'slot' && data.matches < data.items.length)
+      list.push(['unknown', 'Sans correspondance']);
+    if (key === 'vault' && data.items.some((row) => !row.vault))
+      list.push(['unknown', 'Vault · Non renseigné']);
+    select.replaceChildren(
+      new Option('Tout', ''),
+      ...list.map(([value, label]) => new Option(label, value)),
+    );
+    if (list.some((x) => x[0] === state[key])) select.value = state[key];
+    const off = (key === 'owner' || key === 'slot') && (!data.matches || !list.length);
+    select.parentElement.hidden = off;
+    if (off) select.value = '';
+  }
+}
+async function readCSV(response) {
+  if (Number(response.headers.get('content-length')) > maxBytes) throw Error('CSV trop lourd.');
+  if (!response.body) throw Error('La source est vide.');
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder('utf-8', { fatal: true });
+  let bytes = 0,
+    text = '';
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) return text + decoder.decode();
+      bytes += value.byteLength;
+      if (bytes > maxBytes) throw Error('CSV trop lourd.');
+      text += decoder.decode(value, { stream: true });
+    }
+  } catch (error) {
+    reader.cancel().catch(() => {});
+    throw error;
+  } finally {
+    reader.releaseLock();
+  }
+}
+async function load(mode, file) {
+  const action = ++request;
+  controller?.abort();
+  controller = new AbortController();
+  const cancel = controller;
+  const signal = cancel.signal;
+  $('message').textContent = 'Lecture en cours…';
+  $('message').classList.remove('warning');
+  let timer;
+  try {
+    let nextRows = rows,
+      nextIndex = index,
+      nextOrigin = origin;
+    if (mode === 'source') {
+      if (seed) {
+        nextRows = parseCSV(seed.text);
+        nextIndex = seed.index;
+        nextOrigin = 'Copie intégrée';
+      } else {
+        timer = setTimeout(() => cancel.abort(), 15000);
+        const response = await fetch(url, {
+          signal,
+          credentials: 'omit',
+          referrerPolicy: 'no-referrer',
         });
-    </script>
+        if (!response.ok) throw Error('La source ne répond pas (' + response.status + ').');
+        nextRows = parseCSV(await readCSV(response));
+        nextOrigin = 'DeceitAPI';
+      }
+    } else {
+      if (!file || file.size > maxBytes) throw Error('Choisis un fichier de moins de 3 Mio.');
+      const txt = new TextDecoder('utf-8', { fatal: true }).decode(await file.arrayBuffer());
+      if (mode === 'csv') {
+        nextRows = parseCSV(txt);
+        nextIndex = null;
+        nextOrigin = 'CSV local';
+      } else {
+        try {
+          nextIndex = JSON.parse(txt);
+        } catch {
+          throw Error('Le fichier JSON est illisible.');
+        }
+        if (!nextIndex) throw Error('Index vide.');
+      }
+    }
+    if (request !== action) return;
+    const next = catalogue(nextRows, nextIndex);
+    data = next;
+    rows = nextRows;
+    index = nextIndex;
+    origin = nextOrigin;
+    if ($('sheet').open) $('sheet').close();
+    $('include').hidden = !nextIndex;
+    $('metadata').checked = false;
+    $('import-index').disabled = false;
+    $('import-index').textContent = index ? 'Changer l’index Skins' : 'Ajouter l’index Skins';
+    $('coverage').textContent =
+      fmt.format(data.items.length) + ' identifiants · ' + fmt.format(data.groups.size) + ' noms';
+    const lines = [origin + '.'];
+    if (index) {
+      lines.push(
+        count(data.matches, 'entrée reliée', 'entrées reliées') +
+          ' à Skins sur ' +
+          fmt.format(data.items.length) +
+          '.',
+      );
+      if (data.conflicts)
+        lines.push(count(data.conflicts, 'désaccord écarté', 'désaccords écartés') + '.');
+      if (data.onlyInIndex)
+        lines.push(
+          count(
+            data.onlyInIndex,
+            'identifiant de l’index absent du CSV',
+            'identifiants de l’index absents du CSV',
+          ) + '.',
+        );
+    }
+    $('source-name').textContent = lines.join(' ');
+    $('message').textContent =
+      mode === 'source' ? '' : 'Données chargées. Retourne au catalogue pour les consulter.';
+    setupFilters();
+    update();
+  } catch (error) {
+    if (request !== action) return;
+    const why = signal.aborted
+      ? 'Le délai de lecture est dépassé.'
+      : error instanceof TypeError
+        ? 'Impossible de lire la source. Vérifie la connexion ou le format UTF-8.'
+        : error.message;
+    $('message').classList.add('warning');
+    $('message').textContent = why + (data ? ' Le catalogue précédent est conservé.' : '');
+    if (!data) {
+      $('coverage').textContent = 'Source indisponible';
+      $('counter').textContent = 'Catalogue indisponible';
+      $('empty').hidden = false;
+      $('reason').textContent = 'Impossible de charger le catalogue';
+      $('advice').textContent = why + ' Tu peux aussi ouvrir un fichier CSV local ci-dessous.';
+      $('restart').textContent = 'Réessayer';
+    }
+  } finally {
+    clearTimeout(timer);
+  }
+}
 
+function setExpanded(on) {
+  $('filters').hidden = !on;
+  $('filters-toggle').setAttribute('aria-expanded', String(on));
+}
+$('filters-toggle').onclick = () => setExpanded($('filters').hidden);
+$('starred').onclick = () => {
+  state.starred = !state.starred;
+  update();
+};
+$('query').addEventListener('input', () => update());
+for (const key of facets) $(key).onchange = () => update();
+$('erase').onclick = () => {
+  $('query').value = '';
+  update();
+  $('query').focus();
+};
+$('reset').onclick = reset;
+$('restart').onclick = () => (data ? reset() : load('source'));
+$('reload').hidden = false;
+$('reload').onclick = () => load('source');
+for (const kind of ['csv', 'index']) {
+  const input = $(kind + '-input');
+  $('import-' + kind).onclick = () => input.click();
+  input.onchange = () => {
+    const file = input.files[0];
+    input.value = '';
+    if (file) load(kind, file);
+  };
+}
+$('export').onclick = () => {
+  if (!selected.length) return;
+  const extra = Boolean(index && $('metadata').checked);
+  const blob = new Blob([exportCSV(selected, extra)], { type: 'text/csv;charset=utf-8' });
+  const a = el('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'Deceit-1-' + selected.length + (extra ? '-skins' : '') + '.csv';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+};
+document.addEventListener('keydown', (event) => {
+  if (
+    event.defaultPrevented ||
+    event.isComposing ||
+    event.altKey ||
+    event.metaKey ||
+    event.ctrlKey ||
+    $('sheet').open
+  )
+    return;
+  if (event.target === $('query')) {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      $('erase').click();
+    }
+    if (event.key === 'Enter' && selected.length) {
+      event.preventDefault();
+      open(selected[0], $('query'));
+    }
+  } else if (event.key === '/') {
+    event.preventDefault();
+    $('query').focus();
+    $('query').select();
+  }
+});
+load('source');
+
+})();
+</script>
 </body>
 </html>

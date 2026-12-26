@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src @@connection@@; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Deceit 1 · Cosmétiques</title>
+  <style>@@css@@</style>
+</head>
+<body>
+  <div class="page">
+    <a class="skip" href="#results">Passer aux résultats</a>
+    <header>
+      <div class="cap">
+        <p class="brand">Deceit <b>1</b></p>
+        <a href="#sources">Données et import</a>
+      </div>
+      <div class="intro">
+        <h1>Cosmétiques</h1>
+        <p id="coverage" aria-live="polite">Lecture du catalogue…</p>
+      </div>
+      <noscript>Active JavaScript pour consulter le tableau.</noscript>
+    </header>
+    <main>
+      <section role="search" aria-label="Rechercher un cosmétique" id="searchbar">
+        <div class="tools">
+          <div class="field">
+            <label class="sr" for="query">Nom, alias, personnage, événement ou numéro</label>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg>
+            <input id="query" type="search" placeholder="Nom, événement, #ID…" maxlength="130" autocomplete="off" spellcheck="false">
+            <kbd aria-hidden="true">/</kbd>
+            <button type="button" class="erase" id="erase" aria-label="Effacer la recherche" hidden>×</button>
+          </div>
+          <button type="button" id="starred" aria-pressed="false"><span aria-hidden="true">★</span> Favoris <span id="star-count">0</span></button>
+          <button type="button" id="filters-toggle" aria-expanded="false" aria-controls="filters">Filtres <span id="facet-count"></span><span class="chevron" aria-hidden="true"></span></button>
+        </div>
+        <div id="filters" hidden>
+          <label>Rareté<select id="rarity"></select></label>
+          <label>Événement<select id="event"></select></label>
+          <label>Année de l’événement<select id="year"></select></label>
+          <label>Dans le Vault<select id="vault"></select></label>
+          <label hidden>Équipement<select id="slot"></select></label>
+          <label hidden>Personnage<select id="owner"></select></label>
+        </div>
+        <div id="active" hidden></div>
+        <p class="warning" id="transient" hidden>Les favoris restent dans cet onglet. Le stockage de ce navigateur est indisponible.</p>
+      </section>
+      <section id="results" tabindex="-1" aria-labelledby="counter">
+        <div class="summary">
+          <h2 id="counter" role="status" aria-live="polite">Chargement…</h2>
+          <div class="commands">
+            <button type="button" class="plain" id="reset" hidden>Effacer les filtres</button>
+            <label id="include" hidden><input type="checkbox" id="metadata">Inclure personnage et équipement</label>
+            <button type="button" class="plain" id="export" disabled>Exporter en CSV <span aria-hidden="true">↓</span></button>
+          </div>
+        </div>
+        <div id="empty" hidden><h3 id="reason"></h3><p id="advice"></p><button id="restart" type="button">Voir le catalogue</button></div>
+        <div id="table" hidden>
+          <div class="head grid" aria-hidden="true">
+            <span>Nom et identifiant</span><span>Rareté</span><span>Événement</span><span>Vault</span>
+          </div>
+          <ol id="rows"></ol>
+        </div>
+        <nav id="paging" aria-label="Pages du catalogue"></nav>
+      </section>
+      <section id="sources" tabindex="-1" aria-labelledby="data-title">
+        <div>
+          <h2 id="data-title">Données et import</h2>
+          <p>Les valeurs viennent de l’archive <a href="https://github.com/BaselineGG/DeceitAPI/blob/master/resources/unlocks.csv" target="_blank" rel="noopener noreferrer">DeceitAPI</a>. « Vault » indique le classement dans cette archive. La disponibilité en jeu peut avoir changé.</p>
+          <p>Charge un <code>unlocks.csv</code> ou ajoute un index JSON de Deceit Skins pour identifier les personnages et les équipements. Les fichiers restent dans cet onglet.</p>
+          <p id="source-name"></p>
+        </div>
+        <div class="loaders">
+          <button id="import-csv" type="button">Ouvrir un CSV</button>
+          <button id="import-index" type="button" disabled>Ajouter l’index Skins</button>
+          <button id="reload" type="button" class="plain" hidden>Recharger la source</button>
+          <input type="file" id="csv-input" hidden accept=".csv,text/csv">
+          <input type="file" id="index-input" hidden accept=".json,application/json">
+        </div>
+        <p id="message" role="status"></p>
+      </section>
+    </main>
+    <footer><span>Création originale par achhille avec Gemini</span><span><a href="https://deceit.gg/" rel="noopener noreferrer" target="_blank">Deceit</a><a href="https://discord.com/servers/deceit-fr-794586857421799474" rel="noopener noreferrer" target="_blank">Discord Deceit FR</a></span></footer>
+  </div>
+  <dialog id="sheet" aria-labelledby="name">
+    <div class="dialog-head"><span id="number"></span><button class="plain" id="close" type="button" autofocus>Fermer <span aria-hidden="true">×</span></button></div>
+    <div class="scroll">
+      <h2 id="name"></h2>
+      <div id="attributes"></div>
+      <p class="scope">La colonne Vault décrit l’archive. Elle ne confirme pas la disponibilité actuelle.</p>
+      <div id="family"><h3>Autres entrées du même nom</h3><ul id="versions"></ul><button id="more" type="button" hidden>Voir la suite</button></div>
+    </div>
+  </dialog>
+  <script type="application/json" id="embedded">@@seed@@</script>
+  <script>@@js@@</script>
+</body>
+</html>
